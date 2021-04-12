@@ -24,7 +24,7 @@ The next step will be to make the button open donate flow without leaving your w
 1. Go to `Edit Site`
 1. Go to `Settings`
 1. Move to the tab `SEO`
-1. Scroll down and click the `Add code to the body` section
+1. Scroll down and click the `Add code to the footer` section
 1. Edit the following code snippet to contain your nonprofit slug, instead of `your-nonprofit-slug`:
 
 ```
