@@ -81,6 +81,7 @@ The next step will be to make the button open donate flow without leaving your w
               var nonprofitSlug = "your-foundation";
 
               everyDotOrgDonateButton.setOptions({
+                nonprofitSlug,
                 // options
               });
 
