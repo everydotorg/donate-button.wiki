@@ -29,25 +29,90 @@ The next step will be to make the button open donate flow without leaving your w
 1. Scroll down and click the `Body - End` `Add Code` link
 1. Edit the following code snippet to contain your nonprofit slug, instead of `your-nonprofit-slug`:
 
-```
-<script async defer id="edoDonateButtonScript" src="https://assets.every.org/dist/donate-button/0.2/index.js"></script>
+**Version 0.2**
+```js
+    <script>
+      (function () {
+        document.addEventListener("DOMContentLoaded", function () {
+          document
+            .querySelector("#edoDonateButtonScript")
+            .addEventListener("load", () => {
+              var nonprofitSlug = "your-foundation";
 
-<script>
-document.querySelector('#edoDonateButtonScript').addEventListener('load', () => {
-    var nonprofitSlug = "your-nonprofit-slug"; // EDIT THIS
-	var selector = "a[href='https://www.every.org/" + nonprofitSlug + "/donate']";
-	var btns = document.querySelectorAll(selector);
-	everyMonthWidget.setOptions({
-		onSubmit: { charity: nonprofitSlug }
-	});
-	for (var i = 0; i < btns.length; ++i) {
-		btns[i].addEventListener('click', (e) => {
-			e.preventDefault();
-			everyMonthWidget.show();
-		});
-	}
-});
-</script>
+              everyMonthWidget.setOptions({
+                // options
+              });
+
+              activateEdoDonateButtons(nonprofitSlug);
+            });
+        });
+
+        var tries = 0;
+        function activateEdoDonateButtons(slug) {
+          var selector = "a[href='https://www.every.org/" + slug + "/donate']";
+          var btns = document.querySelectorAll(selector);
+          if (btns.length === 0 && tries < 20) {
+            tries++;
+            setTimeout(() => activateEdoDonateButtons(slug), 250);
+          }
+          for (var i = 0; i < btns.length; ++i) {
+            btns[i].addEventListener("click", (e) => {
+              e.preventDefault();
+              everyMonthWidget.show();
+            });
+          }
+        }
+      })();
+    </script>
+    <script
+      async
+      defer
+      id="edoDonateButtonScript"
+      src="https://assets.every.org/dist/donate-button/0.2/index.js"
+    ></script>
+```
+
+**Version 0.3**
+```js
+    <script>
+      (function () {
+        document.addEventListener("DOMContentLoaded", function () {
+          document
+            .querySelector("#edoDonateButtonScript")
+            .addEventListener("load", () => {
+              var nonprofitSlug = "your-foundation";
+
+              everyDotOrgDonateButton.setOptions({
+                // options
+              });
+
+              activateEdoDonateButtons(nonprofitSlug);
+            });
+        });
+
+        var tries = 0;
+        function activateEdoDonateButtons(slug) {
+          var selector = "a[href='https://www.every.org/" + slug + "/donate']";
+          var btns = document.querySelectorAll(selector);
+          if (btns.length === 0 && tries < 20) {
+            tries++;
+            setTimeout(() => activateEdoDonateButtons(slug), 250);
+          }
+          for (var i = 0; i < btns.length; ++i) {
+            btns[i].addEventListener("click", (e) => {
+              e.preventDefault();
+              everyDotOrgDonateButton.showWidget();
+            });
+          }
+        }
+      })();
+    </script>
+    <script
+      async
+      defer
+      id="edoDonateButtonScript"
+      src="https://assets.every.org/dist/donate-button/0.3/index.js"
+    ></script>
 ```
 
 Copy that code and paste it into the box on Wix that says `Paste the code snippet here:`, then click `Apply`
