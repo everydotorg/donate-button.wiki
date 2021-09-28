@@ -2,7 +2,7 @@
 
 If you don't want to create a button in your site and style it, you can use our styled button that it's fully customizable. You only have to provide us a valid link.
 
-![alt generic donate button](docs/assets/generic-button.png)
+![generic donate button](https://github.com/everydotorg/donate-button/blob/main/docs/assets/generic-button.png)
 
 ## Automatically convert buttons
 
