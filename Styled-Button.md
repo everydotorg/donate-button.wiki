@@ -6,7 +6,7 @@ If you don't want to create a button in your site and style it, you can use our 
 
 ## Automatically convert buttons
 
-On your site create `<a>` elements with a valid `href` to the nonprofit on every. You can add `/crypto` at the end if you want to link the users to the donation with cryptocurrencies
+On your site create `<a>` elements with a valid `href` to the nonprofit on every.org. You can add `/crypto` at the end if you want to link the users to the donation with cryptocurrencies
 
 https://every.org/:slug/donate(/crypto)
 Examples: 
@@ -53,7 +53,7 @@ If you need to customize aspects of the buttons, the function `initButtons` rece
     label?: string;
     // Css classes to add to the button
     classes: string | string[];
-    // Show the every icon inside the button
+    // Show the every.org icon inside the button
     withIcon: boolean;
     // Useful styling props
     bgColor?: string;
@@ -66,12 +66,12 @@ If you need to customize aspects of the buttons, the function `initButtons` rece
 
 For example: `everyDotOrgDonateButton.initButtons({ bgColor: 'orangered', fontSize: '18px' })`.
 
-If you have set more than one button with links to Every, this styles will apply to all of them.
+If you have set more than one button with links to every.org, this styles will apply to all of them.
 
 If you need many buttons and customize them differently, take a look in the next section
 
 ## Create buttons individually
-`initButtons` takes all the anchors elements with a link to every on your page and convert it to our styled button. If you need to individually inject a styled button on a container without the need of set a link you can use the `createButton` function.
+`initButtons` takes all the anchors elements with a link to every.org on your page and convert it to our styled button. If you need to individually inject a styled button on a container without the need of set a link you can use the `createButton` function.
 
 You have to provide an `HTML Element` that will act as a container or a `CSS selector` to the container of the button.
 
@@ -86,7 +86,7 @@ You have to provide an `HTML Element` that will act as a container or a `CSS sel
             .addEventListener("load", () => {
               
               everyDotOrgDonateButton.createButton({
-                nonprofitSlug: <slug of the every nonprofit>
+                nonprofitSlug: <slug of the every.org nonprofit>
 
                 // You have to provide one of them.
                 selector: // CSS selector of to get your container,
@@ -115,7 +115,7 @@ Along with the required props, you can also customize the button using the follo
     label?: string;
     // Css classes to add to the button
     classes: string | string[];
-    // Show the every icon inside the button
+    // Show the every.org icon inside the button
     withIcon: boolean;
     // Useful styling props
     bgColor?: string;
