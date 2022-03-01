@@ -24,8 +24,7 @@ The next step will be to make the button open donate flow without leaving your w
 ### Step 2: Open the in-site donate flow instead of redirecting to Every.org
 
 1. Go back to the Wordpress dashboard.
-1. Go to the Theme builder options
-1. Move to the tab `Integrations`
+1. Go to the Theme builder options and move to the tab `Integrations`, or use a free plug in to add scripts such as CSS & JavaScript toolbox
 1. Scroll down and click the `Add code to the body` section
 1. Edit the following code snippet to contain your nonprofit slug, instead of `your-nonprofit-slug`:
 
