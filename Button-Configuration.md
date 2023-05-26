@@ -1,11 +1,28 @@
+## Minimum configuration
+
+![alt generic donate button](https://github.com/everydotorg/donate-button/blob/main/docs/assets/generic-button.png)
+
+
+The below code will use Every.org styling, because the `a` tag has the `data-every-style` attribute. To use your own styling, remove that attribute and add your own class or css.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script async defer src="https://embeds.every.org/0.4/button.js" />
+  </head>
+  <body>
+    <a data-every-style href="https://www.every.org/lilbubsbigfund#/donate">Donate</a>
+  </body>
+</html>
+```
+
+## Customize the button
+
 If you don't want to create a button in your site, style it and link to the widget you can use our styled button that it's fully customizable.
 We are linking the button to the widget automatically!
 
-![alt generic donate button](docs/assets/generic-button.png)
-
-#### Minimum configuration
-
-```js
+```html
   <script>
     everyDotOrgDonateButton.createButton({
       selector: '#yourElementToAttachTheButton',
@@ -14,10 +31,7 @@ We are linking the button to the widget automatically!
   </script>
 ```
 
-#### Customize the button
-
 The `createButton` function accepts an object with the following properties:
-
 ```ts
   {
     /**
