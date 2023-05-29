@@ -6,8 +6,8 @@ You will need to have paid for a Premium Squarespace account.
 
 ### Step 1: Set up a donate link on your site
 
-1. Determine your donate URL. It will be in this format: `https://www.every.org/<your nonprofit slug>/donate`.
-   - For example, `https://www.every.org/maps/donate` is the donation link for the `MAPS` nonprofit. If you visit that URL, it will open a page where you can support MAPS.
+1. Determine your donate URL. It will be in this format: `https://www.every.org/<your nonprofit slug>#/donate`.
+   - For example, `https://www.every.org/maps#/donate` is the donation link for the `MAPS` nonprofit. If you visit that URL, it will open a page where you can support MAPS.
 1. Log into Squarespace and go to the Dashboard.
 1. Select your site
 1. Go to `Pages`
@@ -26,96 +26,9 @@ The next step will be to make the button open donate flow without leaving your w
 1. Go back to the Squarespace dashboard.
 1. Select your site
 1. Go to `Settings > Advanced > Code Injection`
-1. Scroll down and click the `Add code to the footer` section
-1. Edit the following code snippet to contain your nonprofit slug, instead of `your-nonprofit-slug`:
+1. Edit the following code snippet to `Head` textfield:
 
-**Version 0.2**
-```js
-    <script>
-      (function () {
-        document.addEventListener("DOMContentLoaded", function () {
-          document
-            .querySelector("#edoDonateButtonScript")
-            .addEventListener("load", () => {
-              var nonprofitSlug = "your-foundation";
-
-              everyMonthWidget.setOptions({
-                // options
-              });
-
-              activateEdoDonateButtons(nonprofitSlug);
-            });
-        });
-
-        var tries = 0;
-        function activateEdoDonateButtons(slug) {
-          var selector = "a[href='https://www.every.org/" + slug + "/donate']";
-          var btns = document.querySelectorAll(selector);
-          if (btns.length === 0 && tries < 20) {
-            tries++;
-            setTimeout(() => activateEdoDonateButtons(slug), 250);
-          }
-          for (var i = 0; i < btns.length; ++i) {
-            btns[i].addEventListener("click", (e) => {
-              e.preventDefault();
-              everyMonthWidget.show();
-            });
-          }
-        }
-      })();
-    </script>
-    <script
-      async
-      defer
-      id="edoDonateButtonScript"
-      src="https://assets.every.org/dist/donate-button/0.2/index.js"
-    ></script>
+```html
+<script async defer src="https://embeds.every.org/0.4/button.js" />
 ```
 
-**Version 0.3**
-```js
-    <script>
-      (function () {
-        document.addEventListener("DOMContentLoaded", function () {
-          document
-            .querySelector("#edoDonateButtonScript")
-            .addEventListener("load", () => {
-              var nonprofitSlug = "your-foundation";
-
-              everyDotOrgDonateButton.setOptions({
-                nonprofitSlug,
-                // options
-              });
-
-              activateEdoDonateButtons(nonprofitSlug);
-            });
-        });
-
-        var tries = 0;
-        function activateEdoDonateButtons(slug) {
-          var selector = "a[href='https://www.every.org/" + slug + "/donate']";
-          var btns = document.querySelectorAll(selector);
-          if (btns.length === 0 && tries < 20) {
-            tries++;
-            setTimeout(() => activateEdoDonateButtons(slug), 250);
-          }
-          for (var i = 0; i < btns.length; ++i) {
-            btns[i].addEventListener("click", (e) => {
-              e.preventDefault();
-              everyDotOrgDonateButton.showWidget();
-            });
-          }
-        }
-      })();
-    </script>
-    <script
-      async
-      defer
-      id="edoDonateButtonScript"
-      src="https://assets.every.org/dist/donate-button/0.3/index.js"
-    ></script>
-```
-
-Copy that code and paste it into the box
-
-Your site now should be live with the donate button!
