@@ -25,8 +25,8 @@ The next step will be to make the button open donate flow without leaving your w
 
 
 1. Go to [Settings](https://www.wix.com/my-account/site-selector/?buttonText=Open%20Settings&title=Select%20a%20Site&autoSelectOnSingleSite=true&actionUrl=https://www.wix.com/dashboard/{{metaSiteId}}/settings) in your site's dashboard.
-1. Click the Custom Code tab in the Advanced section.
-1. Click + Add Custom Code at the top right.
+1. Click the **Custom Code** tab in the **Advanced section**.
+1. Click **+ Add Custom Code** at the top right.
 1. Paste the foolowing snippet in the text box.
 
    ```html
@@ -34,11 +34,11 @@ The next step will be to make the button open donate flow without leaving your w
    ``` 
 1. Enter a name for your code.
    - Tip: Give it a name that is easy to recognize so you can quickly identify it later. 
-1. Select an option under Add Code to Pages:
+1. Select an option under **Add Code** to **Pages**:
    - All pages: This adds the code to all of your site's pages, including any new pages that you create in the future. Choose whether to load the code only once per visit, or on each page your visitor opens.
    - Choose specific pages: Use the drop-down menu to select the relevant pages.
 1. Choose where to place your code under Place Code in:.
    * Head (recommended)
    * Body - start
    * Body - end
-1. Click Apply.
+1. Click **Apply**.
