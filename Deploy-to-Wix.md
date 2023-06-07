@@ -30,7 +30,7 @@ The next step will be to make the button open donate flow without leaving your w
 1. Paste the foolowing snippet in the text box.
 
    ```html
-   <script async defer src="https://embeds.every.org/0.4/button.js" />
+   <script async defer src="https://embeds.every.org/0.4/button.js"></script>
    ``` 
 1. Enter a name for your code.
    - Tip: Give it a name that is easy to recognize so you can quickly identify it later. 
