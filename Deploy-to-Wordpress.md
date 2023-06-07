@@ -29,7 +29,7 @@ Now, if you click the button you created, it will take you to your nonprofit's E
 
 The next step will be to make the button open donate flow without leaving your website.
 
-### Step 2: Open the in-site donate flow instead of redirecting to Every.org
+### Step 3: Open the in-site donate flow instead of redirecting to Every.org
 
 1. Go back to the Wordpress dashboard.
 1. Click **Code snippets**
