@@ -6,8 +6,8 @@ You will need to have paid for a Premium Wordpress account for this to work.
 
 ### Step 1: Set up a donate link on your site
 
-1. Determine your donate URL. It will be in this format: `https://www.every.org/<your nonprofit slug>/donate`.
-   - For example, `https://www.every.org/maps/donate` is the donation link for the `MAPS` nonprofit. If you visit that URL, it will open a page where you can support MAPS.
+1. Determine your donate URL. It will be in this format: `https://www.every.org/<your nonprofit slug>/#donate`.
+   - For example, `https://www.every.org/maps/#donate` is the donation link for the `MAPS` nonprofit. If you visit that URL, it will open a page where you can support MAPS.
 1. Log into Wordpress and go to the Dashboard.
 1. Go to `Pages > All the pages`
 1. On the page you want to add a donate button to, click `Edit Page`.
@@ -19,102 +19,26 @@ You will need to have paid for a Premium Wordpress account for this to work.
 
 Now, if you click the button you created, it will take you to your nonprofit's Every.org profile, with the donate modal open.
 
+### Step 2: Add WPCode plugin
+
+1. Go back to the Wordpress dashboard.
+1. Click **Plugins**
+1. Click **Add new** at the top
+1. Search `WPCode`
+1. Click **Install now** on first serch result
+
 The next step will be to make the button open donate flow without leaving your website.
 
 ### Step 2: Open the in-site donate flow instead of redirecting to Every.org
 
 1. Go back to the Wordpress dashboard.
-1. Go to the Theme builder options and move to the tab `Integrations`, or use a free plug in to add scripts such as CSS & JavaScript toolbox
-1. Scroll down and click the `Add code to the body` section
-1. Edit the following code snippet to contain your nonprofit slug, instead of `your-nonprofit-slug`:
-
-**Version 0.2**
-```js
-    <script>
-      (function () {
-        document.addEventListener("DOMContentLoaded", function () {
-          document
-            .querySelector("#edoDonateButtonScript")
-            .addEventListener("load", () => {
-              var nonprofitSlug = "your-foundation";
-
-              everyMonthWidget.setOptions({
-                // options
-              });
-
-              activateEdoDonateButtons(nonprofitSlug);
-            });
-        });
-
-        var tries = 0;
-        function activateEdoDonateButtons(slug) {
-          var selector = "a[href='https://www.every.org/" + slug + "/donate']";
-          var btns = document.querySelectorAll(selector);
-          if (btns.length === 0 && tries < 20) {
-            tries++;
-            setTimeout(() => activateEdoDonateButtons(slug), 250);
-          }
-          for (var i = 0; i < btns.length; ++i) {
-            btns[i].addEventListener("click", (e) => {
-              e.preventDefault();
-              everyMonthWidget.show();
-            });
-          }
-        }
-      })();
-    </script>
-    <script
-      async
-      defer
-      id="edoDonateButtonScript"
-      src="https://assets.every.org/dist/donate-button/0.2/index.js"
-    ></script>
-```
-
-**Version 0.3**
-```js
-    <script>
-      (function () {
-        document.addEventListener("DOMContentLoaded", function () {
-          document
-            .querySelector("#edoDonateButtonScript")
-            .addEventListener("load", () => {
-              var nonprofitSlug = "your-foundation";
-
-              everyDotOrgDonateButton.setOptions({
-                nonprofitSlug,
-                // options
-              });
-
-              activateEdoDonateButtons(nonprofitSlug);
-            });
-        });
-
-        var tries = 0;
-        function activateEdoDonateButtons(slug) {
-          var selector = "a[href='https://www.every.org/" + slug + "/donate']";
-          var btns = document.querySelectorAll(selector);
-          if (btns.length === 0 && tries < 20) {
-            tries++;
-            setTimeout(() => activateEdoDonateButtons(slug), 250);
-          }
-          for (var i = 0; i < btns.length; ++i) {
-            btns[i].addEventListener("click", (e) => {
-              e.preventDefault();
-              everyDotOrgDonateButton.showWidget();
-            });
-          }
-        }
-      })();
-    </script>
-    <script
-      async
-      defer
-      id="edoDonateButtonScript"
-      src="https://assets.every.org/dist/donate-button/0.3/index.js"
-    ></script>
-```
-
-Copy that code and paste it into the box
-
-Your site now should be live with the donate button!
+1. Click **Code snippets**
+1. Click **Add new** at the top
+1. Click **Use snippet** on the **Add Your Custom Code (New Snippet)** section
+1. Add the following code snippet to the **Code Preview** textfield.
+   ```html
+       <script async defer src="https://embeds.every.org/0.4/button.js"></script>
+   ```
+   - set **Code Type** to `HTML Snippet`
+   - set **Location** must be `Site Wide Header`
+1. Click **Save Snippet** at the top and switch it to `active` 
