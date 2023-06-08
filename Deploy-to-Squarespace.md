@@ -29,6 +29,6 @@ The next step will be to make the button open donate flow without leaving your w
 1. Edit the following code snippet to `Head` textfield:
 
 ```html
-<script async defer src="https://embeds.every.org/0.4/button.js" />
+<script async defer src="https://embeds.every.org/0.4/button.js"></script>
 ```
 
