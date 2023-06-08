@@ -25,7 +25,6 @@ The next step will be to make the button open donate flow without leaving your w
 1. Go to `Integrations`
 1. Click `Add custom header code`
 1. Add the following code snippet to textfield.
-
-```html
-<script async defer src="https://embeds.every.org/0.4/button.js" />
-```
+   ```html
+     <script async defer src="https://embeds.every.org/0.4/button.js"></script>
+    ```
