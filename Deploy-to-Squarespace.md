@@ -1,6 +1,6 @@
 ## Requirements
 
-You will need to have paid for a Premium Squarespace account.
+To complete Step 2 for the full embed experience, you will need a paid Squarespace account that allows custom Javascript (Business tier or higher).
 
 ## Process
 
